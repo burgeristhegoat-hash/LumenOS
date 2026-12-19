@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o LumenOS.zip
+      - run: for z in *.zip; do unzip -o "$z"; done
       - run: |
           mkdir -p out
           docker run --rm -v "$PWD":/work -w /work alpine:3.20 sh /work/iso/build.sh
