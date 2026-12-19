@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: for z in *.zip; do unzip -o "$z"; done
+      - run: sed -i 's|https://gitlab.alpinelinux.org/alpine/aports.git|https://github.com/alpinelinux/aports.git|' iso/build.sh
       - run: |
           mkdir -p out
           docker run --rm -v "$PWD":/work -w /work alpine:3.20 sh /work/iso/build.sh
